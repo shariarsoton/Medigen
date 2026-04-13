@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "200369324668",
+    "project_id": "fire-setup-40933",
+    "storage_bucket": "fire-setup-40933.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200369324668:android:3c09fd64a4d22304843ff9",
+        "android_client_info": {
+          "package_name": "com.medigen.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9kfUG9AYtyxGVk2GmKD8YZ7qHaihTEiw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

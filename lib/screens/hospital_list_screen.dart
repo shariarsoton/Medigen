@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:medigen/models.dart';
+import 'doctor_detail_screen.dart';
+
+class HospitalListScreen extends StatelessWidget {
+  const HospitalListScreen({super.key});
+
+  String _getInitials(String name) { String initials = ""; if (name.startsWith("Dr. ")) { var parts = name.substring(4).split(' '); if (parts.length >= 2) initials = "${parts[0][0]}${parts[1][0]}"; else if (parts.isNotEmpty) initials = parts[0][0]; } else { var parts = name.split(' '); if (parts.length >= 2) initials = "${parts[0][0]}${parts[1][0]}"; else if (parts.isNotEmpty) initials = parts[0][0]; } return initials.toUpperCase(); }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: AppBar(title: const Text("Nearby Hospitals")),
+      body: ListView.builder(padding: const EdgeInsets.all(20), itemCount: hospitals.length, itemBuilder: (context, index) { final hosp = hospitals[index]; final availableDoctors = doctors.where((d) => d.hospital == hosp.name).toList(); return Container(margin: const EdgeInsets.only(bottom: 24), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 15, offset: const Offset(0, 5))]), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(24)), child: Image.network(hosp.imageUrl, height: 180, width: double.infinity, fit: BoxFit.cover)), Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(hosp.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), const SizedBox(height: 6), Text(hosp.address, style: TextStyle(color: Colors.grey.shade600)), const SizedBox(height: 12), Row(children: [const Icon(Icons.star, color: Colors.amber, size: 18), Text(" ${hosp.rating}", style: const TextStyle(fontWeight: FontWeight.bold)), const Spacer(), Icon(Icons.location_on, color: Colors.grey.shade400, size: 18), Text(" ${hosp.distance}", style: const TextStyle(color: Color(0xFF00BCD4), fontWeight: FontWeight.bold))]), if(availableDoctors.isNotEmpty) ...[const SizedBox(height: 20), const Divider(), const SizedBox(height: 10), const Text("Available Specialists", style: TextStyle(fontWeight: FontWeight.bold)), const SizedBox(height: 10), SizedBox(height: 80, child: ListView.builder(scrollDirection: Axis.horizontal, itemCount: availableDoctors.length, itemBuilder: (ctx, i) { final doc = availableDoctors[i]; String initials = _getInitials(doc.name); return GestureDetector(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DoctorDetailScreen(doctor: doc))), child: Container(margin: const EdgeInsets.only(right: 12), padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: const Color(0xFFF5F5F5), borderRadius: BorderRadius.circular(12)), child: Row(children: [CircleAvatar(radius: 24, backgroundColor: const Color(0xFFE0F7FA), child: Text(initials, style: const TextStyle(color: Color(0xFF009688), fontWeight: FontWeight.bold, fontSize: 16))), const SizedBox(width: 10), Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(doc.name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)), Text(doc.specialty, style: const TextStyle(fontSize: 11, color: Colors.grey)), const SizedBox(height: 4), const Row(children: [Icon(Icons.check_circle_rounded, color: Color(0xFF4CAF50), size: 12), SizedBox(width: 2), Text("Available", style: TextStyle(color: Color(0xFF4CAF50), fontSize: 10, fontWeight: FontWeight.bold))])])]))); }))] ]))])); }),
+    );
+  }
+}
